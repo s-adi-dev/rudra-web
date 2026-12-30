@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --color-brand-gold: #c19b5e;
+  --color-brand-dark: #111111;
+  --color-brand-slate: #47515f;
+  --color-brand-cream: #f7f1e8;
+}
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reveal animation helpers (used by components/Reveal.tsx) */
+.reveal-anim {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.reveal-anim.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-anim {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
